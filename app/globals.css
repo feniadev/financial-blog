@@ -20,7 +20,9 @@ body {
   color: oklch(0.15 0 0);
 }
 
-.dark body {
-  background: var(--color-surface-dark);
-  color: oklch(0.92 0 0);
+@media (prefers-color-scheme: dark) {
+  body {
+    background: var(--color-surface-dark);
+    color: oklch(0.92 0 0);
+  }
 }

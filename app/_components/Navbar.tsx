@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import ThemeToggle from './ThemeToggle'
 
 export default function Navbar() {
   return (
@@ -21,9 +20,6 @@ export default function Navbar() {
             >
               Subscribe
             </Link>
-          </li>
-          <li>
-            <ThemeToggle />
           </li>
         </ul>
       </nav>
