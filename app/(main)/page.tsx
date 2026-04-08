@@ -1,12 +1,8 @@
 import { Suspense } from 'react'
 import Link from 'next/link'
-import { cacheLife } from 'next/cache'
 import { getFeaturedPosts, type Post } from '@/lib/sanity/queries'
 
 async function FeaturedPosts() {
-  'use cache'
-  cacheLife('hours')
-
   const posts = await getFeaturedPosts(3)
 
   if (!posts.length) {

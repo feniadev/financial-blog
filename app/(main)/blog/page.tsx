@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import Link from 'next/link'
-import { cacheLife } from 'next/cache'
 import { getAllPosts, type Post } from '@/lib/sanity/queries'
 
 export const metadata: Metadata = {
@@ -10,9 +9,6 @@ export const metadata: Metadata = {
 }
 
 async function PostGrid() {
-  'use cache'
-  cacheLife('hours')
-
   const posts = await getAllPosts()
 
   if (!posts.length) {

@@ -1,4 +1,4 @@
-import { cache } from 'react'
+import { cacheLife, cacheTag } from 'next/cache'
 import { client } from './client'
 
 export type Post = {
@@ -27,35 +27,39 @@ const postFields = `
   categories[]->{ title, slug }
 `
 
-export const getAllPosts = cache(async (): Promise<Post[]> => {
-  return client.fetch(
-    `*[_type == "post"] | order(publishedAt desc) { ${postFields} }`,
-    {},
-    { next: { tags: ['posts'] } }
-  )
-})
+export async function getAllPosts(): Promise<Post[]> {
+  'use cache'
+  cacheTag('posts')
+  cacheLife('hours')
+  return client.fetch(`*[_type == "post"] | order(publishedAt desc) { ${postFields} }`)
+}
 
-export const getFeaturedPosts = cache(async (limit = 3): Promise<Post[]> => {
+export async function getFeaturedPosts(limit = 3): Promise<Post[]> {
+  'use cache'
+  cacheTag('posts')
+  cacheLife('hours')
   return client.fetch(
     `*[_type == "post"] | order(publishedAt desc) [0...$limit] { ${postFields} }`,
-    { limit },
-    { next: { tags: ['posts'] } }
+    { limit }
   )
-})
+}
 
-export const getPostBySlug = cache(async (slug: string): Promise<PostDetail | null> => {
+export async function getPostBySlug(slug: string): Promise<PostDetail | null> {
+  'use cache'
+  cacheTag(`post:${slug}`, 'posts')
+  cacheLife('hours')
   return client.fetch(
     `*[_type == "post" && slug.current == $slug][0] { ${postFields}, body }`,
-    { slug },
-    { next: { tags: [`post:${slug}`] } }
+    { slug }
   )
-})
+}
 
-export const getAllPostSlugs = cache(async (): Promise<string[]> => {
+export async function getAllPostSlugs(): Promise<string[]> {
+  'use cache'
+  cacheTag('posts')
+  cacheLife('hours')
   const posts = await client.fetch<{ slug: { current: string } }[]>(
-    `*[_type == "post"]{ slug }`,
-    {},
-    { next: { tags: ['posts'] } }
+    `*[_type == "post"]{ slug }`
   )
   return posts.map((p) => p.slug.current)
-})
+}
