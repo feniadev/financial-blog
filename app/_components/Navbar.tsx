@@ -15,7 +15,7 @@ export default function Navbar() {
           </li>
           <li>
             <Link
-              href="/blog"
+              href="/#subscribe"
               className="rounded-md bg-[oklch(0.45_0.18_250)] px-4 py-2 text-white transition-opacity hover:opacity-90"
             >
               Subscribe

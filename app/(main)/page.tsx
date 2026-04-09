@@ -1,6 +1,7 @@
 import { Suspense } from 'react'
 import Link from 'next/link'
 import { getFeaturedPosts, type Post } from '@/lib/sanity/queries'
+import SubscribeForm from '@/app/_components/SubscribeForm'
 
 async function FeaturedPosts() {
   const posts = await getFeaturedPosts(3)
@@ -121,6 +122,19 @@ export default function HomePage() {
           >
             View all articles →
           </Link>
+        </div>
+      </section>
+
+      {/* Subscribe Section */}
+      <section id="subscribe" className="bg-[oklch(0.45_0.18_250)] py-16">
+        <div className="mx-auto max-w-2xl px-4 text-center">
+          <h2 className="mb-3 text-2xl font-bold text-white sm:text-3xl">
+            Stay ahead of the market
+          </h2>
+          <p className="mb-8 text-[oklch(0.85_0.06_250)]">
+            Get expert financial insights delivered to your inbox. No spam, ever.
+          </p>
+          <SubscribeForm />
         </div>
       </section>
     </>
