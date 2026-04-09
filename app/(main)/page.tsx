@@ -1,77 +1,35 @@
 import { Suspense } from 'react'
 import Link from 'next/link'
-import { getFeaturedPosts, type Post } from '@/lib/sanity/queries'
+import { getFeaturedPosts } from '@/lib/sanity/queries'
 import SubscribeForm from '@/app/_components/SubscribeForm'
+import BlogLayout from '@/app/_components/BlogLayout'
 
 async function FeaturedPosts() {
   const posts = await getFeaturedPosts(3)
-
-  if (!posts.length) {
-    return (
-      <p className="text-center text-zinc-500">No posts yet. Check back soon.</p>
-    )
-  }
-
-  return (
-    <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-      {posts.map((post: Post) => (
-        <PostCard key={post._id} post={post} />
-      ))}
-    </div>
-  )
+  return <BlogLayout posts={posts} />
 }
 
-function PostCard({ post }: { post: Post }) {
+function FeaturedPostsSkeleton() {
   return (
-    <Link
-      href={`/blog/${post.slug.current}`}
-      className="group flex flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white transition-shadow hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900"
-    >
-      {post.mainImage?.asset?.url && (
-        <img
-          src={post.mainImage.asset.url}
-          alt={post.mainImage.alt ?? post.title}
-          className="h-48 w-full object-cover"
-        />
-      )}
-      <div className="flex flex-1 flex-col gap-3 p-5">
-        {post.categories[0] && (
-          <span className="text-xs font-semibold uppercase tracking-widest text-[oklch(0.45_0.18_250)]">
-            {post.categories[0].title}
-          </span>
-        )}
-        <h3 className="text-lg font-semibold leading-snug text-zinc-900 group-hover:text-[oklch(0.45_0.18_250)] dark:text-zinc-100">
-          {post.title}
-        </h3>
-        {post.excerpt && (
-          <p className="line-clamp-2 text-sm text-zinc-500">{post.excerpt}</p>
-        )}
-        <div className="mt-auto flex items-center justify-between text-xs text-zinc-400">
-          {post.author && <span>{post.author.name}</span>}
-          {post.publishedAt && (
-            <time dateTime={post.publishedAt}>
-              {new Date(post.publishedAt).toLocaleDateString('en-US', {
-                month: 'short',
-                day: 'numeric',
-                year: 'numeric',
-              })}
-            </time>
-          )}
+    <div className="grid grid-cols-2 gap-8">
+      <div className="col-span-2">
+        <div className="h-[460px] w-full animate-pulse rounded-xl bg-zinc-200 dark:bg-zinc-800" />
+        <div className="mt-6 flex flex-col gap-3">
+          <div className="h-3 w-20 animate-pulse rounded bg-zinc-200 dark:bg-zinc-800" />
+          <div className="h-8 w-3/4 animate-pulse rounded bg-zinc-200 dark:bg-zinc-800" />
+          <div className="h-4 w-1/3 animate-pulse rounded bg-zinc-200 dark:bg-zinc-800" />
         </div>
       </div>
-    </Link>
-  )
-}
-
-function PostCardSkeleton() {
-  return (
-    <div className="flex flex-col overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800">
-      <div className="h-48 w-full animate-pulse bg-zinc-200 dark:bg-zinc-800" />
-      <div className="flex flex-col gap-3 p-5">
-        <div className="h-3 w-20 animate-pulse rounded bg-zinc-200 dark:bg-zinc-800" />
-        <div className="h-5 w-3/4 animate-pulse rounded bg-zinc-200 dark:bg-zinc-800" />
-        <div className="h-4 w-full animate-pulse rounded bg-zinc-200 dark:bg-zinc-800" />
-      </div>
+      {Array.from({ length: 2 }).map((_, i) => (
+        <div key={i} className="col-span-2 sm:col-span-1">
+          <div className="h-64 w-full animate-pulse rounded-xl bg-zinc-200 dark:bg-zinc-800" />
+          <div className="mt-4 flex flex-col gap-3">
+            <div className="h-3 w-20 animate-pulse rounded bg-zinc-200 dark:bg-zinc-800" />
+            <div className="h-6 w-3/4 animate-pulse rounded bg-zinc-200 dark:bg-zinc-800" />
+            <div className="h-4 w-1/3 animate-pulse rounded bg-zinc-200 dark:bg-zinc-800" />
+          </div>
+        </div>
+      ))}
     </div>
   )
 }
@@ -106,13 +64,7 @@ export default function HomePage() {
         <h2 className="mb-10 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
           Latest Articles
         </h2>
-        <Suspense
-          fallback={
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {Array.from({ length: 3 }).map((_, i) => <PostCardSkeleton key={i} />)}
-            </div>
-          }
-        >
+        <Suspense fallback={<FeaturedPostsSkeleton />}>
           <FeaturedPosts />
         </Suspense>
         <div className="mt-10 text-center">
