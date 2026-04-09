@@ -14,6 +14,7 @@ export default function BlogLayout({ posts }: BlogLayoutProps) {
 
   const heroPost = posts[0]
   const mediumPosts = posts.slice(1, 3)
+  const smallPosts = posts.slice(3)
 
   return (
     <div className="grid grid-cols-2 gap-8">
@@ -25,6 +26,13 @@ export default function BlogLayout({ posts }: BlogLayoutProps) {
           <ArticleCard post={post} variant="medium" />
         </div>
       ))}
+      {smallPosts.length > 0 && (
+        <div className="col-span-2 grid grid-cols-1 gap-6 md:grid-cols-2">
+          {smallPosts.map((post) => (
+            <ArticleCard key={post._id} post={post} variant="small" />
+          ))}
+        </div>
+      )}
     </div>
   )
 }

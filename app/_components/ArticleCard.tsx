@@ -3,11 +3,47 @@ import type { Post } from '@/lib/sanity/queries'
 
 type ArticleCardProps = {
   post: Post
-  variant: 'hero' | 'medium'
+  variant: 'hero' | 'medium' | 'small'
 }
 
 export default function ArticleCard({ post, variant }: ArticleCardProps) {
   const isHero = variant === 'hero'
+  const isSmall = variant === 'small'
+
+  if (isSmall) {
+    return (
+      <Link
+        href={`/blog/${post.slug.current}`}
+        className="group flex flex-row items-center overflow-hidden rounded-xl border border-zinc-200 bg-white transition-shadow hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900"
+      >
+        {post.mainImage?.asset?.url && (
+          <img
+            src={post.mainImage.asset.url}
+            alt={post.mainImage.alt ?? post.title}
+            className="h-32 w-32 flex-shrink-0 object-cover"
+          />
+        )}
+        <div className="flex flex-1 flex-col gap-2 p-4">
+          <h3 className="line-clamp-2 text-lg font-semibold leading-snug text-zinc-900 group-hover:text-[oklch(0.45_0.18_250)] dark:text-zinc-100">
+            {post.title}
+          </h3>
+          <div className="flex items-center gap-2 text-xs text-zinc-400">
+            {post.author && <span>{post.author.name}</span>}
+            {post.author && post.publishedAt && <span>&bull;</span>}
+            {post.publishedAt && (
+              <time dateTime={post.publishedAt}>
+                {new Date(post.publishedAt).toLocaleDateString('en-US', {
+                  month: 'short',
+                  day: 'numeric',
+                  year: 'numeric',
+                })}
+              </time>
+            )}
+          </div>
+        </div>
+      </Link>
+    )
+  }
 
   return (
     <Link

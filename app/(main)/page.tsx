@@ -5,7 +5,7 @@ import SubscribeForm from '@/app/_components/SubscribeForm'
 import BlogLayout from '@/app/_components/BlogLayout'
 
 async function FeaturedPosts() {
-  const posts = await getFeaturedPosts(3)
+  const posts = await getFeaturedPosts(9)
   return <BlogLayout posts={posts} />
 }
 
