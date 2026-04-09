@@ -60,7 +60,7 @@ export default function HomePage() {
       </section>
 
       {/* Featured Posts */}
-      <section className="mx-auto max-w-5xl px-4 py-16">
+      <section className="mx-auto max-w-7xl px-4 py-16">
         <h2 className="mb-10 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
           Latest Articles
         </h2>

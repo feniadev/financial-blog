@@ -3,12 +3,35 @@ import type { Post } from '@/lib/sanity/queries'
 
 type ArticleCardProps = {
   post: Post
-  variant: 'hero' | 'medium' | 'small'
+  variant: 'hero' | 'medium' | 'small' | 'sidebar'
 }
 
 export default function ArticleCard({ post, variant }: ArticleCardProps) {
   const isHero = variant === 'hero'
   const isSmall = variant === 'small'
+  const isSidebar = variant === 'sidebar'
+
+  if (isSidebar) {
+    return (
+      <Link
+        href={`/blog/${post.slug.current}`}
+        className="group flex flex-row items-center gap-4"
+      >
+        <div className="flex flex-1 flex-col gap-1">
+          <h3 className="line-clamp-2 text-sm font-bold leading-snug text-zinc-900 group-hover:text-[oklch(0.45_0.18_250)] dark:text-zinc-100">
+            {post.title}
+          </h3>
+        </div>
+        {post.mainImage?.asset?.url && (
+          <img
+            src={post.mainImage.asset.url}
+            alt={post.mainImage.alt ?? post.title}
+            className="h-16 w-16 flex-shrink-0 rounded-lg object-cover"
+          />
+        )}
+      </Link>
+    )
+  }
 
   if (isSmall) {
     return (
